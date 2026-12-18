@@ -1,0 +1,22 @@
+#voice-switch[aria-pressed=true]{color:#99edff}
+#self-panel .landing{visibility:hidden}
+.draw-flight{position:fixed;transform-style:preserve-3d;perspective:680px;pointer-events:none;will-change:transform;z-index:4}
+.draw-flight:before,.draw-flight img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;backface-visibility:hidden;border-radius:6px;border:2px solid #ffdb32;box-shadow:3px 5px 14px #020417b0}
+.draw-flight:before{content:"★";display:grid;place-items:center;font-size:34px;color:#ffda32;transform:rotateY(180deg);background:repeating-conic-gradient(from 25deg,#194b9b 0deg 8deg,#0e1a53 8deg 20deg);box-shadow:inset 0 0 0 4px #091438}
+#player-note{position:fixed;z-index:48;bottom:82px;left:50%;translate:-50% 0;min-width:min(240px,90vw);max-width:94vw;width:max-content;padding:9px 19px;text-align:center;background:#fff1ae;color:#081125;font-size:16px;font-weight:900;line-height:1.45;box-shadow:4px 4px #020411;border:2px solid #06091c;pointer-events:none}
+body:has(#decision-bar.choosing:not(.folded)) #player-note{bottom:auto;top:6px;z-index:60}
+#rival-line{display:flex;align-items:center;position:fixed;top:clamp(125px,18vh,176px);right:3vw;z-index:47;gap:10px;max-width:min(415px,95vw);background:#fff9e8;border:3px solid #080a19;border-radius:7px;box-shadow:4px 4px #060819;padding:9px 14px 9px 9px;cursor:pointer;font:700 15px/1.5 "Segoe UI","Microsoft JhengHei",sans-serif;color:#101328;text-align:left;animation:chat-in .24s both}
+#rival-line:before{content:"";position:absolute;bottom:-16px;left:28px;clip-path:polygon(0 100%,6% 0,100% 0);background:#fff9e8;width:22px;height:17px}
+#voice-hero{width:54px;height:54px;object-fit:cover;object-position:center 35%;border-radius:4px}
+#voice-name{color:#af0f3a;font-size:13px;display:block}
+#rival-line i{font-size:20px;color:#475175}
+@keyframes chat-in{0%{scale:.83;opacity:0}70%{scale:1.03}100%{scale:1;opacity:1}}
+.motion-off #rival-line{animation:none}
+@media(max-width:900px){
+ #rival-line{top:auto;bottom:145px;left:3vw;right:auto}
+ #player-note{font-size:14px;bottom:76px;padding:7px 10px}
+ [data-pocket] .table-controls .btn{padding:6px 7px;font-size:12px}
+ [data-pocket] .table-controls .btn[href*="lesson"]{display:none}
+ [data-pocket] #btn-skip-ai-anim:not(.hidden)~.party-link{display:none}
+}
+@media(prefers-reduced-motion:reduce){#rival-line{animation:none}}

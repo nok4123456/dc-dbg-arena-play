@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>多人對戰 · DC DBG Arena</title>
+  <link rel="stylesheet" href="./static/party.css">
+  <link rel="stylesheet" href="./static/heroes.css">
+<link rel="icon" href="data:,"></head>
+<body>
+  <main>
+    <header><a href="./index.html">← 挑戰大廳</a><strong>DC DBG　/　ARENA</strong></header>
+    <div class="headline"><div><small>FREE FOR ALL　 /　 02–05</small>
+      <h1>多人對戰</h1><p>擊敗反派，累積勝利點數。多人對戰不影響挑戰賽進度。</p></div>
+      <a class="advanced" href="./play.html?table=1">進階開局 ↗</a></div>
+    <form id="party">
+      <div class="step"><h2><b>01</b> 英雄選擇</h2><button type="button" id="full-roster" disabled>英雄檔案 ↗</button></div>
+      <div id="heroes" aria-label="英雄"></div>
+      <div id="gift" role="status">載入英雄中…</div>
+      <div class="step"><h2><b>02</b> 對手選擇</h2><div id="sizes" aria-label="AI 數量"></div></div>
+      <div id="roster"></div>
+      <footer>
+        <button id="mix" type="button">隨機對手選擇</button>
+        <p>對手使用本季入選的本機腳本。排名依照雙人循環賽。</p>
+        <button id="start" type="submit" disabled>準備開局</button>
+      </footer>
+    </form>
+    <p role="alert" id="error"></p>
+  </main>
+  <script src="./static/i18n_zh_tw.js"></script>
+  <script src="./static/season.js"></script>
+  <script src="./static/heroes.js"></script>
+  <script src="./static/party.js"></script>
+</body>
+</html>

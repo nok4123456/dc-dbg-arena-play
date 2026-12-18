@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DC DBG Arena · 挑戰大廳</title>
+  <link rel="stylesheet" href="./static/lobby.css">
+  <link rel="stylesheet" href="./static/front.css">
+  <link rel="stylesheet" href="./static/recap.css">
+<link rel="icon" href="data:,"></head>
+<body>
+  <header><a class="wordmark" href="#play"><b>DC</b> DBG　/　ARENA <small>v1.0</small></a>
+    <a id="browse-season" href="#season">賽季中心 ↗</a>
+    <a id="back-play" href="#play" hidden>← 返回大廳</a>
+  </header>
+  <main>
+    <section id="play-cover" aria-labelledby="current">
+      <div class="cover-strip"><img id="cover-hero" alt="" src="./static/card_images/hero_batman.jpg"></div>
+      <div class="intro">
+        <div class="tag" id="rank">真人挑戰賽</div>
+        <h1 id="current">準備開戰</h1>
+        <p id="strategy"></p>
+        <div class="choices" id="launch"></div>
+        <nav aria-label="其他玩法">
+          <a href="./party.html">多人對戰</a>
+          <a href="./play.html?lesson=1">新手教學</a>
+          <a href="./play.html?table=1">自由對戰</a>
+        </nav>
+      </div>
+    </section>
+    <div id="season-info" hidden>
+      <h1 id="season-title">賽季中心</h1>
+      <nav><button id="example-match">賽後報告示範</button><button id="last-match" hidden>上局報告</button><a href="#climb">選擇關卡</a><a href="./results.html">今屆戰報</a>
+        <a href="./cup.html">上屆戰績</a><a href="#method">賽制</a></nav>
+      <div id="progress-label"></div><div id="progress" aria-hidden="true"></div>
+      <section class="routes" aria-label="練習及觀戰">
+        <a href="./play.html?moment=1"><small id="moments-count">02　/　你會點揀</small><h2>關鍵一手　↗</h2><p>睇幾步動畫，停低揀 A 或 B。揀完對照 AI，仲可以接手。</p></a>
+      <a href="./play.html?replay=season2_0087.json&amp;step=460&amp;seat=1&amp;autoplay=1"><small>02　/　觀戰</small><h2>一分定勝負　↗</h2><p>睇兩代 Astra 交鋒嘅最後 22 步，隨時暫停睇分析。</p></a>
+    </section>
+    <section id="climb">
+      <div class="heading"><div><div class="tag">THE LADDER</div><h2>十四關挑戰賽</h2></div>
+        <div><a href="./results.html">今屆戰績 ↗</a>　<a href="#method">點揀代表？ ↓</a></div></div>
+      <p>贏一局就晉級，和局可以重試。進度只儲喺呢個瀏覽器。每關可觀戰，練習唔計過關。</p>
+      <div id="ladder"></div>
+    </section>
+    <section id="method">
+      <div class="tag">QUALIFIERS　/　672 局</div><h2>每個 AI 只派一個代表</h2>
+      <p>有多個版本嘅模型，候選腳本各對 GPT-6.2 Astra、GPT-6.2 Sol 同 Gemini Carbon 打 42 局。七位英雄各交換先後手，按得分率、平均分差、較少後備動作依次選拔。只有一份合資格腳本嘅直接出線。</p>
+      <details><summary>展開版本比較</summary><div id="candidates"></div></details>
+      <p>正式循環賽 2,548 局。每隊對另外 13 隊各打 28 局，共 364 局。贏一局得一分，和局半分。關卡依得分率由低至高排，實際難度亦會受你嘅打法影響。真人局牌序另設。</p>
+      <p id="limits"></p>
+      <p>全部用本機腳本。Astra 係模型名，Ultra 係推理強度。部分新策略改編自同隊現有程式，排名反映腳本表現。</p>
+      <a href="./cup.html">睇上屆雙人、五人賽同購牌實驗 ↗</a>
+    </section>
+    </div>
+  </main>
+  <script src="./static/season.js"></script><script src="./static/road.js"></script>
+  <dialog id="recap" aria-labelledby="result-title">
+    <button id="recap-close" aria-label="關閉報告">×</button>
+    <div id="recap-content"></div>
+    <footer><button class="btn" id="skip-count">略過計分</button><div id="recap-actions"></div></footer>
+  </dialog>
+  <script src="./static/example.js"></script><script src="./static/recap.js"></script><script src="./static/lobby.js"></script>
+</body>
+</html>

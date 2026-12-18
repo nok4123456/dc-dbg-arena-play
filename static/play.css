@@ -1,0 +1,205 @@
+:root{--lime:#dbfa6a;--aqua:#75daf8;--cream:#f3f3ed;--rail:#182837;--line:#2c4250;--muted:#adbdca;--accent:#78dafa}
+[hidden]{display:none!important}
+body{background:#09121b;color:var(--cream);font-family:"Segoe UI","Microsoft JhengHei",sans-serif}
+a{color:var(--aqua);text-underline-offset:4px}
+button,a{touch-action:manipulation}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.app-shell{max-width:1760px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto;align-content:start}
+.topbar{background:#0d1823;padding:10px 20px;border-color:var(--line);gap:8px;min-height:56px;grid-column:1/-1;grid-row:1}
+.brand-badge{background:var(--lime);color:#132330;box-shadow:none;border-radius:4px;font-size:14px;line-height:26px;padding:3px 12px}
+.brand h1,#mode-pill,#branch-pill,.meta-pills,.toolbar-actions,.sidebar,.eval-badge{display:none}
+#table-label{font-size:16px;letter-spacing:.01em}.table-controls{display:flex;gap:6px;flex-wrap:wrap}
+.table-controls .btn,.guide-btn{color:var(--cream);text-decoration:none;border:1px solid #345368;border-radius:5px;background:#172839;line-height:1.4;font-family:inherit;font-weight:600;cursor:pointer;padding:8px 12px}
+.table-controls .btn:hover,.guide-btn:hover{background:#243b4c}
+.btn-primary,.guide-btn.main,#btn-skip-ai-anim{background:var(--lime);color:#101d26;border:1px solid var(--lime);font-weight:700}
+.btn-primary:hover:not(:disabled),.guide-btn.main:hover,#btn-skip-ai-anim:hover{background:#efffb4;color:#0f151e}
+.btn[aria-expanded=true]{color:var(--lime);border-color:var(--lime)}
+.tools-open .meta-pills,.tools-open .toolbar-actions{display:flex;flex-basis:100%;padding-top:6px}
+:is(.ranked,.lesson,.puzzle,.playing-choice) .toolbar-actions>:is(label:has(#view-select),#btn-open-new-live,#btn-open-gen-replay,#btn-open-load-replay,#btn-open-llm-hub,#btn-open-arena){display:none}
+.puzzle :is(#table-inspect,#replay-bar,#decision-bar,.meta-pills){display:none!important}
+.inspecting .sidebar{display:flex;max-height:calc(100dvh - 136px);overflow-y:auto;top:76px;align-self:start}
+.inspecting .eval-badge{display:block}
+.workspace{display:block;grid-row:4;grid-column:1;min-width:0;padding:10px 20px 16px}
+.inspecting .workspace{display:grid;grid-template-columns:minmax(0,1fr) 315px}
+.replay-bar{grid-row:5;grid-column:1/-1}
+#turn-guide{grid-row:2;grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:10px 20px;min-height:56px;background:#102333;border-bottom:1px solid var(--line)}
+#turn-role{font-size:16px;color:var(--aqua)}
+#turn-guide[data-mine=true] #turn-role{color:var(--lime)}
+#turn-number{color:var(--muted);font-size:14px}
+#turn-power{font-size:20px;color:#ffe095;border-left:1px solid #425462;padding-left:16px;font-variant-numeric:tabular-nums}
+#turn-hint{font-size:14px;color:#d0dfe9}
+#arena-guide{grid-row:3;grid-column:1;min-width:0}
+.ranked #arena-guide{display:flex;align-items:center;gap:16px;padding:9px 20px;flex-wrap:wrap;font-size:14px;color:var(--muted);border-bottom:1px solid var(--line)}
+.ranked #arena-guide a:first-of-type{margin-left:auto}
+.ranked #arena-guide strong{color:var(--cream)}
+.ranked #arena-guide.settled{background:#152837;font-size:18px}
+.tabletop{gap:10px}
+.player-zone,.board-center,.decision-bar,.side-card{background:#111e2b;border:1px solid var(--line);box-shadow:none;border-radius:9px}
+.player-zone{padding:10px 14px}.player-header{margin-bottom:6px}
+.board-center{background:linear-gradient(120deg,#122735,#101e2c);gap:16px;padding:12px}
+.stack-box{background:#11202f;box-shadow:none;border-radius:6px;text-align:left;color:var(--cream)}
+.stack-box .zone-header,.zone-header{font-size:12px;color:#b2c8d3;font-weight:700;letter-spacing:.02em}
+.stack-box.sv-box{background:#301e27;border-color:#96505c}
+.sv-info-box{background:transparent;padding:4px;border:0}
+.sv-desc{font-size:12px}.hero-portrait-thumb{box-shadow:none;border:1px solid #5388a3}
+.player-stats .pill,.player-title .pill{border:0;background:#1b2b3b;border-radius:4px}
+.player-title .pill-warn{display:none}
+.card-tile{border-radius:8px;box-shadow:0 3px 6px #03091288}
+.card-tile.clickable{box-shadow:none}
+#self-panel [data-anchor-id^=hand] .clickable{border-color:var(--aqua)}
+#board-center .clickable:is(.sv-box,.card-tile,[data-anchor-id=kick-stack]){border-color:var(--lime);box-shadow:0 0 0 1px var(--lime)}
+#board-center .clickable:is(.sv-box,.card-tile,[data-anchor-id=kick-stack]) .card-cost-orb{background:var(--lime)}
+.card-tile .card-title-line{font-size:15px;font-weight:700}
+.card-desc{color:#c4d5df;line-height:1.45}
+.card-body{background:#142334}
+.decision-bar{position:sticky;bottom:8px;z-index:19;padding:10px 14px;background:#152938;border-color:#476677;box-shadow:0 -6px 14px #08101966}
+[data-mode=replay] .decision-bar{position:static}
+.decision-prompt{font-size:14px}.decision-actions .btn{padding:10px 20px;font-size:14px}
+#self-panel .drop-hint{font-size:12px;border-color:#528095}
+:is(.puzzle,.lesson,.playing-choice) .app-shell{grid-template-columns:minmax(0,1fr) clamp(315px,26vw,420px)}
+:is(.puzzle,.lesson,.playing-choice) #arena-guide{grid-column:2;grid-row:3/5;align-self:start;position:sticky;top:74px;background:var(--rail);border:1px solid #355065;padding:20px;margin:10px 16px 10px 0;border-radius:9px;display:grid;gap:12px;max-height:calc(100dvh - 92px);overflow:auto}
+:is(.puzzle,.lesson,.playing-choice) .workspace{padding-right:12px}
+:is(.lesson,.playing-choice) #table-inspect{display:none}
+#arena-guide h2,#arena-guide p{margin:0}
+#arena-guide h2{font-size:23px;letter-spacing:-.025em;line-height:1.35}
+#arena-guide p,#arena-guide details{font-size:15px;line-height:1.65;color:#cddae5}
+#arena-guide p b,#arena-guide summary{color:var(--lime)}
+#arena-guide summary{cursor:pointer}#arena-guide details p{margin:10px 0}
+.overline{font:700 14px/1.5 Consolas,"Microsoft JhengHei",monospace;color:var(--aqua)}
+.hold{font-weight:700;color:var(--lime);font-size:15px}
+.guide-btn{font-size:15px;min-height:44px;text-align:center}
+.guide-btn.flat{background:transparent;color:var(--aqua);border:0}
+.guide-btn.option{display:flex;align-items:center;text-align:left;gap:12px;padding:10px;border:1px solid var(--choice);background:#101c28}
+.guide-btn.option:hover{background:#233545;transform:translateY(-2px)}
+.guide-btn.option img{width:52px;border-radius:4px}
+.option strong{color:var(--choice)}.option small{display:block;font-size:13px;line-height:1.5;margin-top:4px;font-weight:400}
+.option-0,.marked-a{--choice:#8de3ff}.option-1,.marked-b{--choice:#ffcc75}
+#board-center :is(.marked-a,.marked-b){position:relative;outline:3px solid var(--choice);outline-offset:1px}
+.marked-a::after,.marked-b::after{content:"A";background:var(--choice);font:bold 18px/28px Consolas;color:#0b1420;min-width:28px;position:absolute;top:5px;right:5px;text-align:center;border-radius:4px;z-index:6}
+.marked-b::after{content:"B"}
+.countdown b{font-size:44px;color:#ffe095}
+.target-guide{position:relative;outline:3px solid var(--lime);outline-offset:2px;animation:signal 1.6s ease-in-out infinite}
+@keyframes signal{50%{box-shadow:0 0 0 5px #cafa7040,0 0 22px #daff7260}}
+.motion-off .target-guide{animation:none}
+@media(min-width:901px){
+  .workspace .tabletop{max-width:1480px;margin:0 auto}
+  .board-center{grid-template-columns:minmax(182px,19%) minmax(0,1fr)}
+  .lineup-grid{gap:10px}
+  .lineup-grid .card-art-window{height:clamp(80px,8.4vw,140px)}
+  .self-zone [data-anchor-id^=hand] .card-tile{width:clamp(120px,11.2vw,184px)}
+  .self-zone [data-anchor-id^=hand] .card-art-window{height:clamp(74px,6.7vw,119px)}
+  .self-zone .zone-subgrid{display:flex;flex-flow:row-reverse wrap;align-items:start;justify-content:space-between}
+  .self-zone [data-anchor-id^=played]{flex:1 1 23%;min-width:145px}
+  .self-zone [data-anchor-id^=hand]{flex:3 1 68%;min-width:0}
+  .self-zone [data-anchor-id^=hand] .card-row{flex-wrap:wrap}
+  .self-zone [data-anchor-id^=hand] .card-tile{width:calc(20% - 8px);min-width:90px;max-width:184px}
+  :is(.lesson,.puzzle,.playing-choice) .lineup-grid .card-art-window{height:clamp(64px,6.7vw,112px)}
+}
+@media(max-width:1160px){
+  .inspecting .workspace{display:block}
+  .inspecting .sidebar{display:flex;position:fixed;top:76px;right:10px;width:min(93vw,360px);padding:12px;background:#09121b;box-shadow:0 8px 48px #000a;z-index:36}
+}
+@media(max-width:900px){
+  .app-shell,:is(.lesson,.puzzle,.playing-choice) .app-shell{display:flex;min-width:0}
+  .workspace,:is(.lesson,.puzzle,.playing-choice) .workspace{padding:8px}
+  .topbar{position:relative;padding:8px 10px;gap:8px}
+  .table-controls{gap:5px}.table-controls .btn{font-size:12px;padding:7px 9px}
+  #turn-guide{gap:10px;padding:8px 12px;min-height:46px;position:sticky;top:0;z-index:30}
+  #turn-role,#turn-power{font-size:15px}#turn-hint{display:none}
+  :is(.lesson,.puzzle,.playing-choice) #arena-guide{position:static;width:calc(100% - 16px);margin:8px 8px 0;max-height:none;gap:10px;padding:14px;scroll-margin-top:55px}
+  #arena-guide h2{font-size:20px}#arena-guide p{font-size:14px}
+  .ranked #arena-guide{gap:6px;font-size:13px;padding:8px 12px}
+  .ranked #arena-guide a:first-of-type{margin-left:0}
+  .decision-bar{bottom:3px;padding:8px}
+  .board-center{padding:8px;gap:8px}.player-zone{padding:8px}
+  .decision-actions .btn{padding:8px 12px}
+  .card-row .card-tile{min-width:0}
+  .brand{gap:8px}#table-label{font-size:14px}
+  .player-stats{flex-wrap:wrap}
+  .lesson .target-guide{scroll-margin:70px}
+}
+@media(prefers-reduced-motion:reduce){.target-guide{animation:none}.guide-btn.option:hover{transform:none}}
+
+/* Keep choices clear of the fixed controls on small desktop screens. */
+.brand-badge{text-decoration:none}
+.table-controls .btn{font-size:13px}
+#board-center button.stack-box{border-color:var(--line)!important;box-shadow:none}
+#board-center .clickable:is(.sv-box,.card-tile,[data-anchor-id=kick-stack]){border-color:var(--lime)!important}
+#board-center .marked-a::after,#board-center .marked-b::after{top:auto;bottom:5px;right:5px}
+#board-center .sv-box:is(.marked-a,.marked-b)::after{top:32px;bottom:auto}
+#board-center :is(.marked-a,.marked-b){cursor:pointer}
+#board-center .stack-box .zone-header{letter-spacing:0}
+#self-panel [data-anchor-id^=played] .zone-header{letter-spacing:0}
+#arena-guide.settled{position:sticky;top:52px;z-index:30}
+.puzzle .sidebar{display:none!important}
+.lesson :is(.card-tile.clickable,.stack-box.clickable,.decision-actions .btn):not(.target-guide){filter:saturate(.5);opacity:.72;cursor:default}
+.lesson #decision-actions .btn:not(.target-guide){background:#263b49;color:#dce5ea;border-color:#3e5968}
+#arena-guide p,#strategy,#climb>p{text-wrap:pretty}
+@media(min-width:901px){
+ .workspace{padding-top:8px}
+ .opponent-zone:not(:has(.multi)) .zone-subgrid{align-items:flex-start}
+ .opponent-zone .card-back{width:25px;height:32px;font-size:8px}
+ .opponent-zone .card-back span:last-child{display:none}
+ .opponent-zone .zone-row-block:has(.card-back) .card-row{align-items:center}
+ .opponent-zone:not(:has(.multi)) .zone-row-block:has(.card-back){display:flex;align-items:center;gap:8px}
+ .opponent-zone:not(:has(.multi)) .zone-row-block:has(.card-back) .zone-header{margin:0}
+ .opponent-zone .zone-row-block:has(.card-back) .card-back+.card-back{margin-left:-13px}
+ .self-zone [data-anchor-id^=played] .card-row:has(.card-tile) .drop-hint{display:none}
+ .self-zone [data-anchor-id^=played]:has(.card-tile) .card-row{min-height:48px}
+ .self-zone [data-anchor-id^=hand]:not(:has(.card-tile)){flex:0 0 76px}
+ .self-zone [data-anchor-id^=played]:not(:has(.card-tile,.drop-hint)){display:none}
+ .self-zone .zone-subgrid{flex-direction:row-reverse}
+ .board-center .lineup-grid .card-tile{min-height:0}
+ .board-center .stack-box .zone-header{font-size:11px}
+ .board-center .stacks-column{gap:4px}
+ .board-center .sv-art-crop{height:57px}
+ .board-center .stack-box{padding:4px 5px;gap:3px}
+ .player-zone{padding:7px 12px}
+ .board-center{padding:8px 12px}
+ .app-shell .tabletop{gap:7px}
+ .player-zone .player-header{margin-bottom:3px}
+ .self-zone [data-anchor-id^=played] .compact{width:66px;min-height:54px}
+ .self-zone [data-anchor-id^=played] .compact .card-art-window{height:34px}
+ .board-center .sv-box .sv-info-box{padding:2px 4px}
+ .decision-bar{bottom:4px;padding:8px 12px}
+}
+@media(min-width:901px) and (max-height:900px){
+ .topbar{padding:6px 16px;min-height:46px}
+ #turn-guide{min-height:40px;padding:6px 16px}
+ .board-center .lineup-grid .card-art-window{height:clamp(63px,10vh,95px)}
+ .self-zone [data-anchor-id^=hand] .card-art-window{height:clamp(48px,8.2vh,78px)}
+ .self-zone [data-anchor-id^=hand] .card-tile{min-height:116px}
+ .lineup-grid .card-desc{-webkit-line-clamp:3}
+ .app-shell .card-body{padding:5px}
+ .board-center .sv-desc{-webkit-line-clamp:1}
+ .opponent-zone .zone-subgrid:not(:has(.card-tile)):has(.card-back){display:none}
+ .opponent-zone .player-header{margin:0}
+ .board-center .sv-art-crop{height:40px}
+ #arena-guide.settled{top:46px}
+}
+@media(min-width:901px) and (max-width:1150px){
+ :is(.lesson,.puzzle,.playing-choice) .app-shell{grid-template-columns:minmax(0,1fr) 273px}
+ :is(.lesson,.puzzle,.playing-choice) #arena-guide{padding:12px;margin-right:8px}
+ .guide-btn.option img{width:36px}
+ .board-center{grid-template-columns:152px minmax(0,1fr);gap:8px}
+ .board-center .lineup-grid{gap:5px}
+ .workspace .card-tile .card-title-line{font-size:12px}
+ .workspace .card-tile .card-desc{font-size:11px;-webkit-line-clamp:4}
+ .workspace .card-type-pill{display:none}
+ .workspace .card-row .card-tile{min-width:0}
+ .self-zone [data-anchor-id^=hand] .card-tile{min-width:0}
+ #lineup-hint{display:none}
+}
+@media(max-width:900px){
+ .lesson .decision-bar{bottom:2px;max-height:34dvh}
+ .lesson .decision-prompt{display:flex}
+ .puzzle .opponent-zone .zone-subgrid{display:none}
+ .puzzle .board-center{order:-1}
+ .puzzle #board-center :is(.marked-a,.marked-b){outline-offset:-2px}
+ .opponent-zone .card-back{width:22px;height:28px}
+ .opponent-zone .card-back span:last-child{display:none}
+ .opponent-zone .card-back+.card-back{margin-left:-12px}
+ .lesson .tabletop{gap:10px}
+ .lesson .decision-prompt{max-width:75%}
+ #arena-guide.settled{position:relative;top:auto}
+}

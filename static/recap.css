@@ -1,0 +1,60 @@
+#recap{--win:#ffda32;box-sizing:border-box;position:fixed;inset:0;margin:auto;max-height:93dvh;max-width:920px;width:94%;background:#08122c;padding:0;border:3px solid var(--win);color:#fff;font:16px/1.45 "Segoe UI","Microsoft JhengHei",sans-serif;box-shadow:0 16px 65px #010616ce;overflow:auto;overscroll-behavior:contain}
+#recap::backdrop{background:#040920d9;backdrop-filter:blur(4px)}
+#recap.defeat{--win:#b5d7fe}#recap.draw{--win:#80ffe6}
+.match-banner{display:flex;align-items:center;position:relative;isolation:isolate;min-height:170px;background:repeating-conic-gradient(from 20deg at 40% 120%,#163776 0 6deg,#112e65 6deg 14deg);overflow:hidden;border-bottom:3px solid var(--win)}
+.match-banner img{position:absolute;left:0;top:0;height:100%;width:38%;object-fit:cover;object-position:50% 34%;clip-path:polygon(0 0,100% 0,84% 100%,0 100%);z-index:-1}
+.match-banner>div{padding:18px 6% 18px 40%;width:100%}
+#recap .match-banner h2{color:var(--win);font:italic 1000 clamp(35px,4.3vw,62px)/1.18 "Microsoft JhengHei","Segoe UI",sans-serif;margin:4px 0;text-shadow:4px 5px #030718;letter-spacing:-.05em}
+.match-banner b{font-size:19px}
+#recap .match-banner small{color:#f4fcff}
+#recap-close{position:absolute;right:7px;top:7px;font-size:24px;background:#091535a6;border:1px solid #c6dcff55;color:white;z-index:2;width:40px;height:40px;cursor:pointer}
+.confetti{position:absolute;top:83%;width:6px;height:14px;pointer-events:none}
+.scores{background:#0e2041;padding:12px 22px;display:grid;gap:9px}
+.score-row{display:grid;grid-template-columns:58px minmax(120px,1fr) 2fr 90px;align-items:center;gap:12px}
+.score-row img{width:58px;height:42px;object-fit:cover;object-position:50% 36%;border:1px solid #ccc7}
+.score-row small{display:block}
+.score-row strong{font-size:21px;font-variant-numeric:tabular-nums;text-align:right}
+.score-row b{overflow-wrap:anywhere}
+.score-rail{background:#293755;height:13px;overflow:hidden;transform:skewX(-10deg)}
+.score-rail span{display:block;background:#60b5ff;height:100%}
+.my-score{color:var(--win)}.my-score .score-rail span{background:var(--win)}
+.round-detail{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:16px 22px}
+.round-detail section{min-width:0}
+#recap h3{color:var(--win);margin:2px 0 9px;font-size:19px}
+#recap p{color:#f4f8ff;font-size:15px;margin:4px 0 10px;line-height:1.55}
+#recap .best-card{color:#92e7ff}
+#recap small{color:#bcd0ec;font-size:13px}
+.power-trace{height:65px;display:flex;align-items:flex-end;gap:2px;background:repeating-linear-gradient(#91abff18 0 1px,transparent 1px 33%);border-bottom:1px solid #83b6e5;margin-bottom:6px}
+.power-trace i{flex:1;background:#449cfa;min-width:0}
+.power-trace .peak{background:var(--win)}
+.points-list details{padding:0;margin:0;border:0;border-bottom:1px solid #355175}
+.points-list summary,.point-card{display:flex;gap:9px;align-items:center;font-size:15px;padding:7px 0;list-style:none;cursor:pointer;color:#eaf4ff}
+.points-list summary:before{content:"+";color:#88daff}
+.points-list details[open] summary:before{content:"−"}
+.points-list summary b,.point-card strong{margin-left:auto;white-space:nowrap}
+.point-card{background:#122748;padding:6px 10px;color:#d3e6ff;font-size:13px;cursor:auto}
+#recap footer{position:sticky;bottom:0;background:#080e21;border-top:1px solid #334e79;padding:12px 18px;display:flex;justify-content:space-between;gap:6px;align-items:center}
+#recap-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;flex:1}
+#recap .btn,#last-match,#example-match{display:inline-block;font:700 15px/1.4 "Segoe UI","Microsoft JhengHei",sans-serif;background:#14274b;color:#f7fbff;border:1px solid #49668e;padding:10px 16px;cursor:pointer;border-radius:4px;text-decoration:none}
+#last-match[hidden],#recap [hidden]{display:none!important}
+#recap .btn-primary{background:#ffda32;color:#070e1d}
+#recap.counting .round-detail{visibility:hidden}
+#recap button:hover,#recap a:hover{filter:brightness(1.12)}
+@media(max-width:650px){
+  #recap{width:97%;max-height:95dvh}
+  .match-banner{min-height:138px}
+  .match-banner>div{padding:25px 10px 12px 34%}
+  .match-banner img{width:33%}
+  .match-banner b{font-size:15px}
+  #recap .match-banner small{font-size:11px;display:block;padding-right:25px}
+  #recap .match-banner h2{font-size:30px}
+  #recap-close{right:3px;top:3px;width:32px;height:32px;font-size:19px}
+  .scores{padding:10px 12px}
+  .score-row{grid-template-columns:36px minmax(0,1fr) minmax(32px,.55fr) 60px;gap:6px;font-size:13px}
+  .score-row strong{font-size:15px}.score-row img{width:36px;height:36px}
+  .round-detail{grid-template-columns:1fr;gap:14px;padding:10px 14px}
+  #recap .btn{font-size:13px;padding:12px 8px}
+  #recap footer{padding:8px 6px max(8px,env(safe-area-inset-bottom));flex-wrap:wrap}
+  #recap-actions{justify-content:center;gap:4px}
+  #recap.counting #recap-actions{display:none}
+}

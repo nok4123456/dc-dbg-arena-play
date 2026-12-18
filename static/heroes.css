@@ -1,0 +1,64 @@
+#hero-select{--pick-gold:#ffdc35;--pick-shade:#73213a;box-sizing:border-box;position:fixed;inset:0;margin:auto;max-width:1200px;width:94vw;max-height:96dvh;background:#060d21;color:#fff;border:2px solid var(--pick-gold);border-radius:5px;padding:0;box-shadow:0 0 65px #010510c9;overflow:auto;overscroll-behavior:contain;font:16px/1.5 "Segoe UI","Microsoft JhengHei",sans-serif}
+#hero-select::backdrop{background:radial-gradient(ellipse at 50% 50%,#101d39e8,#020512f7);backdrop-filter:blur(6px)}
+#hero-select *{box-sizing:border-box}
+#hero-select .pick-top,#hero-select .pick-bottom{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 28px;background:#060d21}
+#hero-select #pick-title{margin:0;font-size:23px;letter-spacing:.12em;font-style:italic}
+#hero-select #pick-title:before{content:"";display:inline-block;width:12px;height:22px;vertical-align:-2px;background:var(--pick-gold);box-shadow:5px 0 var(--pick-shade);transform:skew(-16deg);margin-right:18px}
+#hero-select #pick-opponent{color:#d1e3ff;font-size:15px}
+#hero-stage{isolation:isolate;position:relative;overflow:hidden;display:grid;grid-template-columns:45% 55%;grid-template-rows:auto auto;align-items:center;background:radial-gradient(ellipse at 22% 40%,var(--pick-shade),#060c1e 78%);border-block:2px solid #324060;padding:16px 0}
+#hero-backdrop{position:absolute;z-index:-3;inset:0;background-size:cover;background-position:50% 33%;opacity:.33;filter:saturate(.78)}
+#hero-stage:before,#hero-stage:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+#hero-stage:before{background:repeating-conic-gradient(from 12deg at 22% 48%,#ffffff16 0deg 1deg,transparent 1deg 8deg),radial-gradient(#0003 1px,transparent 1.5px) 0 0/5px 5px,linear-gradient(108deg,transparent 0 40%,var(--pick-gold) 40% 40.6%,#071126ed 40.6% 41.3%,var(--pick-gold) 41.3% 41.6%,#040c21ef 41.6% 63%,#0b1a38cd)}
+#hero-stage:after{background:linear-gradient(0deg,#01071fb0,transparent 24%,transparent 82%,#01071f70);z-index:-2}
+.hero-print{display:grid;place-items:center;grid-column:1;grid-row:1/3;transform:rotate(-4deg);padding:10px 5% 10px 0;min-width:0}
+#hero-full{height:clamp(300px,51dvh,510px);max-width:85%;object-fit:contain;aspect-ratio:400/537;filter:drop-shadow(6px 8px 0 #020619) drop-shadow(0 0 14px #ffffff30);border-radius:8px}
+.hero-intro,.hero-rules{position:relative;padding:0 7% 0 5%;min-width:0}
+.hero-intro{align-self:end}
+#hero-epithet{display:inline-block;background:var(--pick-gold);color:#040a13;font-size:14px;font-weight:900;letter-spacing:.2em;padding:4px 14px;transform:skew(-9deg)}
+#hero-true-name{color:white;font-size:clamp(52px,5vw,82px);font-style:italic;font-weight:1000;letter-spacing:.025em;line-height:1.2;margin:8px 0 3px;text-shadow:4px 5px 0 var(--pick-shade)}
+#hero-latin{display:block;font:italic 900 clamp(20px,2.2vw,36px)/1.2 Impact,"Arial Black",sans-serif;text-transform:uppercase;color:var(--pick-gold);letter-spacing:.09em}
+#hero-quote{font-weight:800;font-size:clamp(17px,1.6vw,24px);line-height:1.4;margin:16px 0 18px -.45em;color:#fff;text-wrap:pretty}
+.hero-rules{align-self:start}
+#hero-style{border-top:1px solid #8397b670;display:block;color:var(--pick-gold);padding-top:12px;font-weight:800}
+#hero-select #pick-ability,#hero-plan{font-size:16px;color:#f8fbff;padding:0;margin:5px 0 8px;line-height:1.55;background:none;border:none}
+#hero-plan{font-size:14px;color:#b7c9e6}
+#hero-select #pick-list{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;padding:18px 26px 8px}
+#hero-select #pick-list button{min-height:0;display:block;position:relative;cursor:pointer;border:2px solid #435275;border-radius:3px;background:#121e39;padding:0 0 5px;color:#e7ebff;font-size:15px;font-weight:800;line-height:1.3}
+#hero-select #pick-list img{display:block;width:100%;object-fit:cover;object-position:50% 33%;height:clamp(44px,8vh,92px);margin:0 0 6px;aspect-ratio:auto}
+#hero-select #pick-list button[aria-pressed=true]{background:#ffdd36;color:#080d1f;border-color:#ffdd36}
+#hero-select #pick-list button[aria-pressed=true]:after{content:"✓";position:absolute;top:0;left:0;background:#ffdd36;color:#07091a;padding:0 6px 2px}
+#hero-select #pick-list .preview{outline:2px solid var(--pick-gold);outline-offset:2px}
+#hero-select .pick-bottom{position:sticky;bottom:0;z-index:5;padding-block:12px 18px}
+#pick-exit,#pick-play{font-family:inherit;cursor:pointer;border:0;border-radius:2px;text-align:center;font-weight:900;min-height:46px;white-space:nowrap}
+#pick-exit{color:#c5d9f7;padding:12px;background:none;font-size:15px}
+#pick-play{background:var(--pick-gold);color:#070e23;font-size:20px;min-width:min(30%,300px);transform:skew(-6deg);padding:11px 23px;box-shadow:3px 3px 0 #ffffff33}
+#hero-select #pick-warning{font-size:13px;color:#ffda98;margin:0}
+#hero-select button:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(max-width:760px){
+ #hero-select{width:97vw;max-height:97dvh}
+ #hero-select .pick-top,#hero-select .pick-bottom{padding:10px 12px;gap:7px}
+ #hero-select #pick-title{font-size:18px;letter-spacing:0;white-space:nowrap}
+ #hero-select #pick-title:before{height:16px;width:7px;margin-right:11px}
+ #hero-select #pick-opponent{font-size:12px;text-align:right}
+ #hero-stage{padding:14px 0 6px;grid-template-columns:43% 57%}
+ #hero-stage:before{background:linear-gradient(110deg,transparent 30%,#030c20b8 54%)}
+ .hero-print{grid-row:1;transform:rotate(-3deg);padding:0}
+ #hero-full{max-width:92%;height:auto;max-height:30svh;filter:drop-shadow(4px 5px 0 #010517)}
+ .hero-intro{align-self:center;padding:0 6% 0 4%}
+ #hero-epithet{font-size:11px;padding:2px 7px}
+ #hero-true-name{font-size:clamp(24px,7.6vw,43px);margin:6px 0}
+ #hero-latin{font-size:clamp(14px,3.5vw,20px);letter-spacing:.04em}
+ #hero-quote{font-size:clamp(13px,3.6vw,19px);line-height:1.4;margin:10px 0 0}
+ .hero-rules{grid-column:1/-1;padding:10px 14px 2px}
+ #hero-style{font-size:13px;padding-top:6px}
+ #hero-select #pick-ability,#hero-plan{font-size:13px;margin:3px 0;line-height:1.45}
+ #hero-plan{font-size:12px}
+ #hero-select #pick-list{grid-template-columns:repeat(4,minmax(0,1fr));padding:10px;gap:7px}
+ #hero-select #pick-list img{height:clamp(38px,6.8svh,72px);margin-bottom:3px}
+ #hero-select #pick-list button{font-size:12px;padding-bottom:3px}
+ #hero-select .pick-bottom{flex-wrap:wrap;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+ #hero-select #pick-warning{order:-1;flex-basis:100%;font-size:12px}
+ #pick-exit{font-size:13px;padding:6px}
+ #pick-play{font-size:15px;padding:10px 14px}
+}
+@media(prefers-reduced-motion:no-preference){#hero-select #pick-list .preview{transform:translateY(-3px)}}

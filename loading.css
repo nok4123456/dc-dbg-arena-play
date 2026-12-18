@@ -1,0 +1,10 @@
+#engine-loading{width:min(360px,82vw);padding:22px;background:#0b1a3b;color:#fff;border:3px solid #ffd529;box-shadow:6px 6px #000}
+#engine-loading::backdrop{background:#02061bbb}
+#engine-loading strong{display:block;font-size:24px;font-style:italic;color:#ffd529}
+#engine-loading span{display:block;margin:12px 0;line-height:1.55}
+#engine-loading a{color:#7ce4ff;margin-left:16px}
+#engine-loading button{background:#ffd529;color:#10122a;padding:10px;font-weight:bold}
+#engine-loading div{height:6px;background:repeating-linear-gradient(-55deg,#ffd529 0 20px,#86541c 20px 30px);background-size:36.6px 100%;animation:accelerate .65s linear infinite}
+@keyframes accelerate{to{background-position:36.6px 0}}
+@media(prefers-reduced-motion:reduce){#engine-loading div{animation:none}}
+body[data-no-save] #arena-guide::after{content:"僅限本次遊玩";color:#ffd529}
