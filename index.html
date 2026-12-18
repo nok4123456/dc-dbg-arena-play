@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DC DBG Arena · 挑戰大廳</title>
-  <link rel="stylesheet" href="./static/lobby.css">
-  <link rel="stylesheet" href="./static/front.css">
-  <link rel="stylesheet" href="./static/recap.css">
+  <title>DC DBG Arena · 挑戰大廳 · v1.1.0</title>
+  <link rel="stylesheet" href="./static/lobby.css?v=1.1.0">
+  <link rel="stylesheet" href="./static/front.css?v=1.1.0">
+  <link rel="stylesheet" href="./static/recap.css?v=1.1.0">
 <link rel="icon" href="data:,"></head>
 <body>
-  <header><a class="wordmark" href="#play"><b>DC</b> DBG　/　ARENA <small>v1.0</small></a>
+  <header><a class="wordmark" href="#play"><b>DC</b> DBG　/　ARENA </a>
     <a id="browse-season" href="#season">賽季中心 ↗</a>
     <a id="back-play" href="#play" hidden>← 返回大廳</a>
   </header>
@@ -19,18 +19,28 @@
       <div class="intro">
         <div class="tag" id="rank">真人挑戰賽</div>
         <h1 id="current">準備開戰</h1>
-        <p id="strategy"></p>
+        <div class="script-name"><strong>AI 策略腳本</strong><span id="strategy"></span></div>
+        <p class="script-explainer">對手依照預設策略出牌，不會即時呼叫模型。</p>
+        <button id="show-profile" aria-haspopup="dialog">查看對手打法　↗</button>
         <div class="choices" id="launch"></div>
         <nav aria-label="其他玩法">
           <a href="./party.html">多人對戰</a>
-          <a href="./play.html?lesson=1">新手教學</a>
+          <a href="./academy.html">新手學院</a>
           <a href="./play.html?table=1">自由對戰</a>
         </nav>
       </div>
     </section>
+    <section id="route" aria-labelledby="route-heading">
+      <div class="route-heading">
+        <h2 id="route-heading">挑戰路線　<small>點選揭開對手檔案</small></h2>
+        <button id="route-prev" aria-label="上一關" aria-controls="route-strip">‹</button>
+        <button id="route-next" aria-label="下一關" aria-controls="route-strip">›</button>
+      </div>
+      <div id="route-strip"></div>
+    </section>
     <div id="season-info" hidden>
       <h1 id="season-title">賽季中心</h1>
-      <nav><button id="example-match">賽後報告示範</button><button id="last-match" hidden>上局報告</button><a href="#climb">選擇關卡</a><a href="./results.html">今屆戰報</a>
+      <nav><button id="example-match">覆盤示範</button><button id="last-match" hidden>上局覆盤</button><a href="#climb">選擇關卡</a><a href="./results.html">今屆戰報</a>
         <a href="./cup.html">上屆戰績</a><a href="#method">賽制</a></nav>
       <div id="progress-label"></div><div id="progress" aria-hidden="true"></div>
       <section class="routes" aria-label="練習及觀戰">
@@ -54,12 +64,28 @@
     </section>
     </div>
   </main>
-  <script src="./static/season.js"></script><script src="./static/road.js"></script>
+  <script src="./static/season.js?v=1.1.0"></script><script src="./static/road.js?v=1.1.0"></script>
+  <dialog id="rival-profile" aria-labelledby="profile-heading">
+    <form method="dialog"><button aria-label="關閉">×</button></form>
+    <small id="profile-category"></small>
+    <div class="profile-intro">
+      <img alt="" id="profile-hero">
+      <div><h2 id="profile-heading"></h2><strong id="profile-style"></strong></div>
+    </div>
+    <p id="profile-moves"></p>
+    <div class="scout"><strong>挑戰提示</strong><p id="profile-tip"></p></div>
+    <p class="profile-note">每一步都由參賽腳本根據可見局勢及合法動作選擇。對白由遊戲觸發，不會傳送至 AI 服務。</p>
+    <div class="profile-actions">
+      <a id="profile-watch">觀看對戰　→</a>
+      <a id="profile-play" hidden></a>
+    </div>
+  </dialog>
   <dialog id="recap" aria-labelledby="result-title">
     <button id="recap-close" aria-label="關閉報告">×</button>
     <div id="recap-content"></div>
     <footer><button class="btn" id="skip-count">略過計分</button><div id="recap-actions"></div></footer>
   </dialog>
-  <script src="./static/example.js"></script><script src="./static/recap.js"></script><script src="./static/lobby.js"></script>
+  <script src="./static/example.js?v=1.1.0"></script><script src="./static/coach.js?v=1.1.0"></script>
+  <script src="./static/recap.js?v=1.1.0"></script><script src="./static/lobby.js?v=1.1.0"></script>
 </body>
 </html>

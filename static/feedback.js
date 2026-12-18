@@ -81,7 +81,8 @@
   function deal(cards,pid,api,fast) {
     const deck=document.querySelector('[data-anchor-id="deck-'+pid+'"]');
     const dests=[];
-    const origin=deck?.getBoundingClientRect();
+    const anchor=$("pocket-deck");
+    const origin=(anchor.offsetWidth ? anchor : deck)?.getBoundingClientRect();
     for(const c of cards) {
       const tile=$("self-panel").querySelector('[data-anchor-id^="hand-"] [data-instance-id="'+c.instance_id+'"]');
       if (!tile) continue;

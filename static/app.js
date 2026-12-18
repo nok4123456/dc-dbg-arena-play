@@ -1114,7 +1114,11 @@
           const btn = document.createElement("button");
           btn.className = `btn btn-sm ${act.action_type === "END_TURN" ? "btn-primary" : ""}`;
           btn.textContent = localizedActionLabel(act);
-          btn.addEventListener("click", () => handleLiveAction(act.action_idx));
+          if (act.action_type === "END_TURN") btn.classList.add("pass-button");
+          btn.addEventListener("click", () => {
+            if (act.action_type === "END_TURN" && window.DCPocket.confirmTurn(view, act)) return;
+            handleLiveAction(act.action_idx);
+          });
           actionsEl.appendChild(btn);
         }
       });
@@ -1639,6 +1643,7 @@
       });
       if (seq !== state.seekSeq) return;
       $("view-select").disabled = false;
+      window.DCRecap.record(state.prevStateSnapshot,action,sceneApi);
       await applyLiveResponseWithAnimations(resp);
     } catch (err) {
       if (seq !== state.seekSeq) return;

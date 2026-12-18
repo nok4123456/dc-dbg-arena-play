@@ -36,17 +36,18 @@
     record(data.post_human_state);
     (data.ai_step_frames||[]).forEach(f=>record(f.state));
     record(data.state);
-    road.store(key,JSON.stringify(log));
+    if (document.body.dataset.noSave !== "true") road.store(key,JSON.stringify(log));
   }
   const categories={
     SUPER_VILLAIN:"超級反派", HERO:"英雄", VILLAIN:"反派", EQUIPMENT:"裝備",
     SUPER_POWER:"超能力", LOCATION:"地點", STARTER:"起始牌", WEAKNESS:"虛弱"
   };
-  function deck(p,cards) {
+  function deck(p,cards,extraId) {
     const copies=new Map(Object.entries(p.deck_composition||{}));
     for (const zone of ["hand","played","ongoing","discard","under_hero"]) {
       for(const c of p[zone]||[]) copies.set(c.card_id,(copies.get(c.card_id)||0)+1);
     }
+    if(extraId)copies.set(extraId,(copies.get(extraId)||0)+1);
     const groups={};
     for(const [id,count] of copies) {
       const type=cards[id].card_type;
@@ -102,6 +103,8 @@
       count:groups.reduce((n,g)=>n+g.count,0),turn:view.turnNumber,
       analysis:analyse(groups,rounds)};
     for(const g of groups) for(const item of g.items) item.name=localizedCardName(item.id,cards[item.id].name);
+    try { report.review=window.DCCoach.finish(data.live_id); }
+    catch(error) { console.warn("Review unavailable",error); }
     return report;
   }
   function scoreRows(report,root) {
@@ -137,7 +140,7 @@
     const top=a.top;
     left.append(node("h3",a.style));
     for(const line of a.reasons) left.append(node("p",line));
-    if(top?.points>0) left.append(node("p","主要得分牌為「"+top.name+"」，"+top.count+" 張合共 "+top.points+" VP。","best-card"));
+    if(!report.review && top?.points>0) left.append(node("p","主要得分牌為「"+top.name+"」，"+top.count+" 張合共 "+top.points+" VP。","best-card"));
     left.append(node("h3",a.peak ? "第 "+a.peak.i+" 回合最高 · "+a.peak.val+" 戰力":"未有戰力紀錄"));
     if(a.peak) {
       const chart=node("div",null,"power-trace");
@@ -182,7 +185,7 @@
     const tied=first && !win;
     const gap=Math.abs(self.score-rival.score);
     const headline=win?"勝利！":tied?"並列第一":"本局落敗";
-    const verdict=win?"擊敗 "+rival.name+"　領先 "+gap+" VP":tied?"與 "+rival.name+" 同分":"落後 "+rival.name+" "+gap+" VP";
+    const verdict=win?"擊敗 "+rival.name+"　領先 "+gap+"\u00a0VP":tied?"與 "+rival.name+" 同分":"落後 "+rival.name+" "+gap+"\u00a0VP";
     const area=$("recap-content");
     area.replaceChildren();
     modal.className=win?"victory":tied?"draw":"defeat";
@@ -199,6 +202,8 @@
     const list=node("div",null,"scores");
     const counters=scoreRows(report,list);
     area.append(banner,list);
+    try { window.DCCoach.render(report,area,node); }
+    catch(error) { console.warn("Cannot show review",error); }
     facts(report,area);
     const actions=$("recap-actions");
     actions.replaceChildren();
@@ -275,7 +280,7 @@
     $("decision-actions").prepend(show);
     if(shown===state.liveId)return;
     shown=state.liveId;
-    road.store("dc-last-match",JSON.stringify(report));
+    if (document.body.dataset.noSave !== "true") road.store("dc-last-match",JSON.stringify(report));
     present(report,state.animSpeed!==0);
   }
   function archive() {
@@ -296,5 +301,8 @@
     window.addEventListener("hashchange",maybeShow);
     maybeShow();
   }
-  window.DCRecap={track,settle};
+  window.DCRecap={track,settle,record(view,action,api) {
+    try { window.DCCoach.record(view,action,api,deck); }
+    catch(error) { console.warn("Cannot record this choice",error); }
+  }};
 })();

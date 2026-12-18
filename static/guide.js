@@ -47,7 +47,13 @@
     speedLabel();
     page.classList.toggle("ranked",!!level);
     page.classList.toggle("lesson",lesson);
-    if(level) title.textContent=road.medals[road.tier(level.index)]+" · 第 "+road.number(level.index)+" 關　"+level.name;
+    if(level) {
+      const stage=road.medals[road.tier(level.index)]+" · 第 "+road.number(level.index)+" 關";
+      const rival=document.createElement("span");
+      rival.className="table-rival";
+      rival.textContent="　"+level.name;
+      title.replaceChildren(stage,rival);
+    }
     else if(lesson) title.textContent="新手教學　/　第一回合";
     else if(mode.has("moment")) title.textContent="關鍵一手";
     else if(mode.has("replay")) title.textContent=mode.has("branch")?"接手實戰":"觀戰";
@@ -61,13 +67,14 @@
     const bought=me.discard.some(c=>c.card_id==="kick")||state.aiQueueActive;
     const phase=done?4:state.aiQueueActive?3:bought?2:me.power>=3?1:0;
     const steps=[
-      ["打出三張重拳","每張重拳提供 1 點戰力。點手牌，或者拖去出牌區。「破綻」冇戰力，可以留低。","重拳　"+me.power+" / 3"],
-      ["用 3 點買飛踢","費用喺牌左上角。點「飛踢」或拖到自己嗰格。佢會入棄牌堆，下次抽到再打出就有 2 點戰力。","揀發光嘅飛踢"],
-      ["按「結束回合」","用剩嘅戰力唔會留到下一輪。你出過同剩低嘅牌會一齊入棄牌堆，然後抽五張新牌。","完成購牌"],
-      ["睇對手出牌","對手亦會儲戰力同買牌。等佢完成，或者撳「略過 AI 動畫」。","對手回合"],
-      ["完成第一回合！","牌庫抽完會洗勻棄牌堆再抽。用戰力買牌、打首領，完場數全副牌嘅 VP，最高分就贏。","教學完成"]
+      ["打出三張重拳","每張重拳提供 1 點戰力。點選手牌即可打出。「破綻」沒有戰力，可以保留。","重拳　"+me.power+" / 3"],
+      ["用 3 點買飛踢","在市集點選「飛踢」。購買後進入棄牌堆，日後抽到再打出可得 2 點戰力。","選擇飛踢"],
+      ["按「結束回合」","剩餘戰力會歸零。已打出和剩下的手牌會進入棄牌堆，然後抽五張新牌。","完成購牌"],
+      ["觀察對手出牌","對手也會累積戰力和購牌。等待對手完成，或按「略過 AI 動畫」。","對手回合"],
+      ["完成第一回合！","需要抽牌而牌庫已空時，先洗勻棄牌堆。用戰力購牌和擊敗首領，完場總 VP 最高者勝出。","教學完成"]
     ];
     const [heading,body,hint]=steps[phase];
+    zone.dataset.phase=String(phase);
     zone.hidden=false;
     zone.innerHTML='<div class="overline">新手教學　'+Math.min(3,phase+1)+' / 3</div><h2>'+heading+'</h2><p>'+body+'</p><strong class="hold">'+hint+'</strong>';
     allowed=action=>phase===0?action?.action_type==="PLAY_CARD"&&action.card_id==="punch":
@@ -77,18 +84,19 @@
     if(selector)document.querySelectorAll(selector).forEach(el=>el.classList.add("target-guide"));
     if (phase<3) {
       $("decision-text").textContent=heading+"　"+hint;
-      if (matchMedia("(max-width: 900px)").matches && zone.dataset.phase!==String(phase) && phase>0) {
-        requestAnimationFrame(()=>document.querySelector(selector)?.scrollIntoView({block:"center",inline:"center",behavior:state.animSpeed?"smooth":"instant"}));
-      }
-      zone.dataset.phase=String(phase);
     }
     if (done && !zone.dataset.done) {
       zone.dataset.done="1";
-      if(matchMedia("(max-width: 900px)").matches) zone.scrollIntoView({block:"start"});
+      zone.setAttribute("tabindex","-1");
+      zone.focus({preventScroll:true});
     }
-    if(phase<3)append("指畀我睇",()=>document.querySelector(selector)?.scrollIntoView({block:"center",inline:"center",behavior:state.animSpeed?"smooth":"instant"}));
+    if(phase<3)append("顯示目標",()=>{
+      if (matchMedia("(max-width: 900px)").matches && phase<2)
+        $(phase===1?"pocket-shop":"pocket-hand").click();
+      document.querySelector(selector)?.focus({preventScroll:true});
+    });
     if(done)zone.insertAdjacentHTML("beforeend",href(road.link(0),"挑戰銅牌　→","main"));
-    append(done?"繼續呢一局":"跳過教學，自由玩",()=>{
+    append(done?"繼續練習":"跳過教學",()=>{
       lesson=false;
       allowed=null;
       zone.hidden=true;

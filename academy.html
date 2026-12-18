@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#060c1e">
+  <title>新手學院 · DC DBG Arena</title>
+  <link rel="stylesheet" href="./static/academy.css?v=1.1.0">
+<link rel="icon" href="data:,"></head>
+<body>
+<main>
+<aside>
+  <a class="kicker" href="./index.html">←　競技場大廳</a>
+  <h1>新手學院</h1>
+  <p id="summary">用五個獨立局面熟習牌桌。選擇一課，跟隨金色標示進行操作。</p>
+  <a class="minor" href="./play.html?lesson=1">實戰練習　→</a>
+</aside>
+<section id="phone">
+  <div id="lobby">
+    <div class="splash"></div>
+    <header><a href="./index.html">← 大廳</a><span id="status"></span></header>
+    <div class="cover">
+      <h1>新手學院</h1>
+      <p>五個獨立練習，可隨時重玩。練習不影響挑戰進度。</p>
+    </div>
+    <nav id="lessons" aria-label="選擇課程"></nav>
+    <a class="gold" href="./play.html?lesson=1">實戰練習　／　第一回合　→</a>
+  </div>
+  <div id="board" hidden>
+    <header>
+      <button aria-label="開啟課程選單" class="link lessons">☰　課程</button>
+      <strong id="course"></strong>
+      <button class="link" id="reset" aria-label="重玩本課">↻</button>
+    </header>
+    <div id="line"></div>
+    <div class="enemy"><div class="foe-pic"></div><span>對手　<b>超人</b></span><span>教學模擬</span></div>
+    <section id="supply" aria-label="首領及市集概覽"></section>
+    <button id="hero">
+      <span class="actor"></span>
+      <span class="self"><b>蝙蝠俠</b><small>打出裝備　+1 戰力</small></span>
+      <span class="energy">⚡<strong id="power">0</strong> 戰力</span>
+    </button>
+    <div id="tabs">
+      <button id="handBtn" aria-pressed="true">手牌</button>
+      <button id="marketBtn" aria-pressed="false">市集</button>
+    </div>
+    <div id="stage">
+      <div id="strip">
+        <div id="hand" class="grid"></div>
+        <div id="store" class="grid" inert></div>
+      </div>
+    </div>
+    <div id="help">
+      <div aria-live="polite"><b id="task"></b><p id="detail"></p></div>
+      <button id="more" aria-label="查看本課說明">?</button>
+    </div>
+    <footer><button class="link" id="piles"></button><button class="gold" id="cta"></button></footer>
+  </div>
+</section>
+</main>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <div id="sheetIn"></div>
+</dialog>
+<script src="./static/academy.js?v=1.1.0"></script>
+</body>
+</html>

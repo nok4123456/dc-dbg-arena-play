@@ -4,16 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>DC DBG Arena · 對戰</title>
-  <link rel="stylesheet" href="./static/style.css" />
-  <link rel="stylesheet" href="./static/play.css" />
-  <link rel="stylesheet" href="./static/scene.css" />
-  <link rel="stylesheet" href="./static/pocket.css">
+  <link rel="stylesheet" href="./static/style.css?v=1.1.0" />
+  <link rel="stylesheet" href="./static/play.css?v=1.1.0" />
+  <link rel="stylesheet" href="./static/scene.css?v=1.1.0" />
+  <link rel="stylesheet" href="./static/pocket.css?v=1.1.0">
   <meta name="theme-color" content="#060c20">
-  <link rel="stylesheet" href="./static/feedback.css">
-  <link rel="stylesheet" href="./static/recap.css">
-  <link rel="stylesheet" href="./static/heroes.css">
-  <link rel="stylesheet" href="./static/face.css">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="./loading.css"></head>
+  <link rel="stylesheet" href="./static/feedback.css?v=1.1.0">
+  <link rel="stylesheet" href="./static/recap.css?v=1.1.0">
+  <link rel="stylesheet" href="./static/heroes.css?v=1.1.0">
+  <link rel="stylesheet" href="./static/face.css?v=1.1.0">
+  <link rel="stylesheet" href="./static/handheld.css?v=1.1.0">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="./loading.css?v=1.1.0"></head>
 <body>
   <div class="app-shell">
     <!-- Top Control Bar -->
@@ -26,13 +27,14 @@
       </div>
 
       <div class="table-controls">
+        <span id="pocket-save" class="mobile-only"></span>
          <button id="btn-skip-ai-anim" class="btn btn-warn hidden" data-i18n="btn_skip_ai">略過 AI 動畫</button>
         <a class="btn party-link" href="./party.html" target="_blank" rel="noopener">多人對戰</a>
         <button id="speed-fast" class="btn">動畫 1×</button>
         <button id="voice-switch" class="btn" aria-pressed="true">對白開</button>
         <button id="table-inspect" class="btn" aria-expanded="false" aria-controls="inspector">分析</button>
         <button id="table-menu" class="btn" aria-expanded="false" aria-controls="all-controls">更多工具</button>
-        <a class="btn" href="./play.html?lesson=1">教學</a>
+        <a class="btn" href="./academy.html" target="_blank" rel="noopener">新手學院</a>
       </div>
       <div class="meta-pills">
         <span id="meta-seed" class="pill">Seed: -</span>
@@ -79,6 +81,8 @@
     <!-- Main Workspace -->
     <main class="workspace">
       <section id="tabletop-root" class="tabletop">
+        <button id="foe-strip" class="mobile-only" aria-controls="opponent-panel"></button>
+        <nav id="supply-strip" class="mobile-only" aria-label="首領及市集概覽"></nav>
         <!-- Opponent Area -->
         <div id="opponent-panel" class="player-zone opponent-zone">
           <div class="empty-hero" data-i18n="empty_hero_hint">請點擊上方「人機對戰」或「產生 AI 複盤」開始，即可體驗原版實體卡圖、AI 出牌動畫與繁體中文介面。</div>
@@ -98,6 +102,7 @@
 
     <div id="turn-guide" role="status" hidden>
       <div id="identity">
+        <button class="mobile-only" id="hero-info" aria-label="查看英雄能力"></button>
         <div class="identity-cut"><img id="identity-art" alt="" src="./static/card_images/hero_batman.jpg"></div>
         <div class="identity-copy"><div><span id="identity-seat"></span> <strong id="identity-name"></strong> <em id="identity-alias"></em></div>
           <span id="identity-gift"></span></div>
@@ -107,12 +112,19 @@
       <nav id="pocket-tabs" hidden aria-label="牌桌區域">
         <button id="pocket-hand" aria-controls="self-panel">手牌</button>
         <button id="pocket-shop" aria-controls="board-center">市集</button>
+        <button id="pocket-field" class="mobile-only" aria-controls="self-panel">場上</button>
         <button id="pocket-foes" aria-controls="opponent-panel">對手</button>
       </nav>
     </div>
         <!-- Active / Self Player Area -->
         <div id="self-panel" class="player-zone self-zone"></div>
 
+        <nav id="pile-strip" class="mobile-only" aria-label="牌堆及場上資訊">
+          <button id="pocket-deck"></button>
+          <button id="pocket-discard"></button>
+          <button id="pocket-destroyed"></button>
+          <button id="pocket-stock" aria-label="查看剩餘牌堆"></button>
+        </nav>
         <!-- Decision Prompt & Action Controls -->
         <div id="decision-bar" class="decision-bar hidden">
           <div class="decision-prompt">
@@ -277,27 +289,34 @@
     <span id="sheet-stats"></span><p id="sheet-desc"></p>
     <div class="sheet-actions"><button id="sheet-close" class="btn">返回</button><button id="sheet-go" class="btn btn-primary"></button></div>
   </dialog>
+  <dialog id="turn-check" aria-labelledby="check-heading" aria-describedby="check-summary">
+    <h2 id="check-heading">結束本回合？</h2>
+    <p id="check-summary"></p>
+    <div><button type="button" class="btn btn-primary" id="keep-turn" autofocus>繼續操作</button>
+    <button type="button" class="btn" id="pass-turn">確認結束</button></div>
+  </dialog>
   <div id="toast-banner" class="toast-banner hidden" role="alert"></div>
-  <script src="./static/i18n_zh_tw.js"></script>
-  <script src="./static/season.js"></script>
-  <script src="./static/road.js"></script>
+  <script src="./static/i18n_zh_tw.js?v=1.1.0"></script>
+  <script src="./static/season.js?v=1.1.0"></script>
+  <script src="./static/road.js?v=1.1.0"></script>
   <dialog id="recap" aria-labelledby="result-title">
     <button id="recap-close" aria-label="關閉報告">×</button>
     <div id="recap-content"></div>
     <footer><button class="btn" id="skip-count">略過計分</button><div id="recap-actions"></div></footer>
   </dialog>
-  <script src="./static/recap.js"></script>
-  <script src="./static/moments.js"></script>
-  <script src="./static/guide.js"></script>
-  <script src="./static/choices.js"></script>
-  <script src="./static/scene.js"></script>
-  <script src="./static/heroes.js"></script>
-  <script src="./static/pocket.js"></script>
+  <script src="./static/coach.js?v=1.1.0"></script>
+  <script src="./static/recap.js?v=1.1.0"></script>
+  <script src="./static/moments.js?v=1.1.0"></script>
+  <script src="./static/guide.js?v=1.1.0"></script>
+  <script src="./static/choices.js?v=1.1.0"></script>
+  <script src="./static/scene.js?v=1.1.0"></script>
+  <script src="./static/heroes.js?v=1.1.0"></script>
+  <script src="./static/pocket.js?v=1.1.0"></script>
 
   <button id="rival-line" hidden aria-live="polite" title="撳一下收起對白">
     <img id="voice-hero" alt="" src="./static/card_images/hero_batman.jpg"><span><strong id="voice-name"></strong><span id="voice-copy"></span></span><i aria-hidden="true">×</i>
   </button>
-  <script src="./static/feedback.js"></script>
-  <script src="./browser.js"></script><script src="./static/app.js"></script>
+  <script src="./static/feedback.js?v=1.1.0"></script>
+  <script src="./browser.js?v=1.1.0"></script><script src="./static/app.js?v=1.1.0"></script>
 </body>
 </html>
