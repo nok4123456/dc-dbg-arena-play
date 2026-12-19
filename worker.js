@@ -10,8 +10,8 @@ async function start() {
   importScripts(runtime + "pyodide.js");
   const [py, pack] = await Promise.all([
     loadPyodide({indexURL: runtime, stdLibURL:runtime+"python_stdlib.data"}),
-    fetch("./arena.data").then(r => {
-      if (!r.ok) throw Error("未能載入遊戲資料。");
+    fetch("./arena.data", {cache:"no-cache"}).then(r => {
+      if (r.status !== 200) throw Error("未能載入遊戲資料。");
       return r.arrayBuffer();
     })
   ]);

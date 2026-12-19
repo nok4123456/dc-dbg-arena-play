@@ -1064,7 +1064,8 @@
           retry.className = "btn";
           retry.textContent = zh ? "同牌序重試" : "Retry seed";
           retry.addEventListener("click", () => {
-            const { seed, seat, seats } = state.activeLineup;
+            const { seed, seat, seats, duel } = state.activeLineup;
+            window.DCDuel.select(duel);
             $("live-num-players").value = String(seats.length);
             $("live-seed").value = String(seed);
             renderLiveSeatsConfig();
@@ -1491,6 +1492,7 @@
   }
 
   async function applyLiveResponseWithAnimations(finalPayload) {
+    window.DCRival.prepare(finalPayload,state.prevStateSnapshot);
     window.DCRecap.track(finalPayload);
     window.DCFeedback.planTalk(state.prevStateSnapshot,buildNormalizedView(finalPayload),finalPayload);
     const frames = finalPayload.ai_step_frames || [];
@@ -1543,6 +1545,7 @@
     try {
       const payload = await api(`/api/live/${state.liveId}?view=${view}`);
       if (seq !== state.seekSeq) return;
+      window.DCRival.prepare(payload,state.prevStateSnapshot);
       state.payload = payload;
       render({ animate: false });
     } catch (err) {
@@ -1751,6 +1754,7 @@
     const n = Number($("live-num-players")?.value || 2);
     const seatSel = $("live-human-seat");
     const container = $("live-seats-config");
+    window.DCDuel.show(n===2);
     if (!seatSel || !container) return;
 
     const prevHumanSeat = Number(seatSel.value || 0);
@@ -2008,6 +2012,7 @@
             seed: Number($("live-seed").value),
             human_seat: seat,
             human_hero: seats[seat].hero,
+            duel_mode: n===2 ? window.DCDuel.mode : undefined,
             opponent_bot: seats.find((_, i) => i !== seat)?.bot || "greedy",
             opponent_hero: seats.find((_, i) => i !== seat)?.hero || "superman",
             seats,
@@ -2017,7 +2022,7 @@
         if (seq !== state.seekSeq) return;
         $("modal-new-live").classList.add("hidden");
         if (document.body.classList.contains("tools-open")) $("table-menu").click();
-        state.activeLineup = {seed: data.seed, seat, seats};
+        state.activeLineup = {seed: data.seed, seat, seats, duel:window.DCDuel.mode};
         state.mode = "live";
         state.liveId = data.live_id;
         state.sessionId = null;
@@ -2675,6 +2680,7 @@
           state.mode = "live";
           state.liveId = id;
           state.payload = data;
+          window.DCRival.prepare(data,null);
           render({ animate:false });
         } catch {
           showToast("未能恢復舊局。返回大廳可開新一局。");

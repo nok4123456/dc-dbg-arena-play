@@ -25,6 +25,7 @@
     const pick = () => available.filter(i=>!selected.includes(i));
     selected.forEach((id,i)=>{ if (!available.includes(id)) selected[i]=pick()[0]; });
     function draw() {
+      window.DCDuel.show(count===1);
       document.querySelectorAll("#heroes button").forEach(b => b.setAttribute("aria-pressed",String(b.value===hero)));
       document.querySelectorAll("#sizes button").forEach(b => b.setAttribute("aria-pressed",String(+b.value===count)));
       $("gift").replaceChildren(el("strong","你的英雄 · "+name(hero)),el("span",tr.heroText(hero,catalog.heroes[hero].ability_text)));
@@ -87,6 +88,7 @@
     $("party").onsubmit = e => {
       e.preventDefault();
       const params = new URLSearchParams({hero,seat:"0",seed:String(1+Math.floor(Math.random()*999999))});
+      if (count===1) params.set("duel",window.DCDuel.mode);
       selected.slice(0,count).forEach(k => params.append("challenge",stages[k].bot));
       location.assign("./play.html?"+params);
     };

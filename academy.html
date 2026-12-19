@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#060c1e">
   <title>新手學院 · DC DBG Arena</title>
-  <link rel="stylesheet" href="./static/academy.css?v=1.1.0">
-<link rel="icon" href="data:,"></head>
+  <link rel="stylesheet" href="./static/academy.css?v=1.2.0">
+  <link rel="icon" href="data:,">
+</head>
 <body>
 <main>
 <aside>
   <a class="kicker" href="./index.html">←　競技場大廳</a>
   <h1>新手學院</h1>
-  <p id="summary">用五個獨立局面熟習牌桌。選擇一課，跟隨金色標示進行操作。</p>
+  <p id="summary">你和對手輪流出牌。每次買入一張新牌，之後就有機會抽到它、打出更強的組合。</p>
   <a class="minor" href="./play.html?lesson=1">實戰練習　→</a>
 </aside>
 <section id="phone">
@@ -20,11 +21,17 @@
     <div class="splash"></div>
     <header><a href="./index.html">← 大廳</a><span id="status"></span></header>
     <div class="cover">
-      <h1>新手學院</h1>
-      <p>五個獨立練習，可隨時重玩。練習不影響挑戰進度。</p>
+      <small>新手學院　／　第一局</small>
+      <h1>怎樣贏得對戰？</h1>
+      <p>你和對手輪流出牌。用<b>戰力</b>買入更強的牌，或擊敗首領。這些牌也有分數。</p>
+      <p>打倒最後一位首領後，雙方計算整副牌的<b>勝利點（VP）</b>。總分最高的人勝出。</p>
     </div>
-    <nav id="lessons" aria-label="選擇課程"></nav>
-    <a class="gold" href="./play.html?lesson=1">實戰練習　／　第一回合　→</a>
+    <div id="loop" aria-label="每回合的三步操作"><span>① 出牌</span><i>→</i><span>② 購買</span><i>→</i><span>③ 結束回合</span></div>
+    <button class="gold" id="first-round">試玩第一回合　→</button>
+    <p id="free-try">跟著金框操作，練習不影響正式進度。</p>
+    <nav id="lessons" aria-label="基礎操作"></nav>
+    <details id="extra"><summary>選修課程　<span>稍後再學</span></summary><nav id="electives" aria-label="選修課程"></nav></details>
+    <a class="minor" id="go-live" href="./play.html?lesson=1">進入實戰練習　→</a>
   </div>
   <div id="board" hidden>
     <header>
@@ -61,6 +68,6 @@
 <dialog id="sheet" aria-labelledby="sheetTitle">
   <div id="sheetIn"></div>
 </dialog>
-<script src="./static/academy.js?v=1.1.0"></script>
+<script src="./static/academy.js?v=1.2.0"></script>
 </body>
 </html>

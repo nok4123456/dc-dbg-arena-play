@@ -9,7 +9,7 @@
   let next = 0, engine, ready, busy = 0;
   const pending = new Map();
   function begin() {
-    engine = new Worker("./worker.js");
+    engine = new Worker("./worker.js?v=1.2.0");
     return new Promise((resolve, reject) => {
       function fail(message) {
         console.error(message);

@@ -8,7 +8,9 @@
   const sheet = $("card-sheet");
   const panels = ["hand","shop","field","foes"];
   let panel = "hand", session, current;
+  let pendingShop = false, lastActionStep = -1, rotated = false;
   function select(key, tapped = false) {
+    if (tapped) pendingShop = false;
     const changed = key !== panel;
     const direction = panels.indexOf(key) > panels.indexOf(panel) ? 1 : -1;
     panel = key;
@@ -41,7 +43,8 @@
       field:"查看已打出、持續生效及英雄下的牌",
       foes:"點選棄牌堆查看對手卡牌"
     };
-    $("decision-text").textContent = hints[key];
+    $("decision-text").textContent = rotated && (key==="hand" || key==="shop")
+      ? "市集已輪換，右側補入兩張新牌" : hints[key];
   }
   function showInfo(title,stats,desc,art) {
     $("sheet-title").textContent=title;
@@ -92,20 +95,6 @@
     const pid=state.payload.human_seat, me=view.players[pid];
     const field=(me.played?.length||0)+(me.ongoing?.length||0)+(me.under_hero?.length||0);
     $("pocket-field").textContent="場上 "+field;
-    const strip=$("foe-strip");
-    const seats=$("opponent-panel").querySelectorAll(".player-title");
-    strip.replaceChildren(...Array.from(seats,seat=>{
-      const item=document.createElement("span");
-      const avatar=seat.querySelector("img").cloneNode();
-      avatar.alt="";
-      const label=seat.querySelector(".pill").textContent.replace(/^P\d+ · /,"");
-      const hero=seat.querySelector(".hero-tag").textContent;
-      item.append(avatar,document.createTextNode(seats.length===1?label+"　"+hero:hero));
-      if(seat.closest(".spot-turn")) item.className="active";
-      return item;
-    }));
-    strip.setAttribute("aria-label","查看對手");
-    strip.onclick=()=>select("foes",true);
     const supply=view.lineUp.map(c=>overview(c,false,current));
     while (supply.length<5) supply.push(overview(null,false,current));
     $("supply-strip").replaceChildren(overview(view.currentSV,true,current),...supply);
@@ -228,8 +217,26 @@
     $("pocket-foes").textContent = "對手 "+(view.players.length-1);
     const wasAI = root.classList.contains("watch-foes");
     root.classList.toggle("watch-foes",state.aiQueueActive);
-    if (session !== state.liveId || (wasAI && !state.aiQueueActive)) panel="hand";
+    const newRound = state.prevStateSnapshot && view.turnNumber!==state.prevStateSnapshot.turnNumber;
+    if (session !== state.liveId || newRound || (wasAI && !state.aiQueueActive)) panel="hand";
+    if (session !== state.liveId) {
+      lastActionStep = -1;
+      pendingShop = false;
+    }
     session = state.liveId;
+    const act = state.payload.human_anim;
+    const own = view.activePlayerId === state.payload.human_seat;
+    const training = root.classList.contains("lesson");
+    if (!own || view.gameOver || player.hand?.length || training) pendingShop = false;
+    if (compact.matches && !training && own && act?.action_type==="PLAY_CARD" &&
+        act.actor_id===state.payload.human_seat && !player.hand?.length &&
+        state.payload.total_steps !== lastActionStep) {
+      pendingShop = true;
+      lastActionStep = state.payload.total_steps;
+    }
+    const switchToShop = pendingShop && !state.aiQueueActive &&
+      view.currentDecision?.decision_type==="MAIN_PHASE" && view.currentDecision.actor_id===state.payload.human_seat;
+    rotated = window.DCRival.paint(current,compact.matches && !view.gameOver);
     if (root.classList.contains("lesson")) {
       if ($("board-center").querySelector(".target-guide")) panel="shop";
       else if ($("self-panel").querySelector(".target-guide")) panel="hand";
@@ -237,22 +244,30 @@
     if (state.aiQueueActive && !wasAI) panel="hand";
     if (view.gameOver && panel==="field") panel="hand";
     if (compact.matches && !view.gameOver) paintMobile();
-    select(panel);
+    if (switchToShop && compact.matches) select("shop",true);
+    else select(panel);
   }
   compact.addEventListener("change",()=>{
     if (check.open) check.close();
     if (sheet.open) sheet.close();
+    pendingShop=false;
     if (!root.classList.contains("duel")) return;
-    if (compact.matches) paintMobile();
+    if (compact.matches) {
+      $("opponent-panel").querySelectorAll(".rival-log").forEach(row=>row.remove());
+      window.DCRival.paint(current,true);
+      paintMobile();
+    }
     select(panel==="field" ? "hand" : panel);
   });
   async function chooseHero(level,api) {
     const road=window.DCRoad;
+    window.DCDuel.place("#hero-select .pick-bottom");
     const pick=await window.DCHeroes.choose({
       catalog:api.state.catalog, initial:road.read("dc-favourite-hero")||level.hero,
       restart:!!road.resume(level.index),
       opponent:"第 "+(1+level.index)+" 關　/　"+level.name+" · "+level.heroName
     });
+    window.DCDuel.place("#live-seats-config");
     if(pick)road.store("dc-favourite-hero",pick);
     else location.replace("./index.html");
     return pick;
