@@ -8,9 +8,28 @@
   <link rel="stylesheet" href="./static/front.css?v=1.2.0">
   <link rel="stylesheet" href="./static/recap.css?v=1.2.0">
   <link rel="icon" href="data:,">
+  <style>
+    .switch-rivals{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:7px 18px;white-space:nowrap;background:linear-gradient(112deg,#432b98 5%,#9c1466 95%);border:1px solid #fe87d4;box-shadow:0 3px #150b29,0 0 16px #a138bc4d;color:white;font-size:14px;font-weight:800;text-decoration:none;transform:skew(-6deg);border-radius:4px}
+    .switch-rivals b{font:italic 900 19px/1 Arial,sans-serif;color:#fff395;letter-spacing:.04em}
+    .switch-rivals:hover,.switch-rivals:focus-visible{color:#fff762;outline:2px solid #fff762}
+    @media(max-width:720px){
+      body header{gap:6px}.switch-rivals{min-height:36px;padding:5px 9px;font-size:12px;gap:5px}.switch-rivals b{font-size:14px}
+      header .wordmark{letter-spacing:0}header .wordmark b{margin-right:0}header #browse-season,header #back-play{font-size:12px}
+    }
+    @media(max-width:445px){.switch-rivals span{display:none}body header .wordmark{font-size:12px;letter-spacing:0}}
+    @media(max-width:365px){.switch-rivals{padding:4px 6px}.switch-rivals b{font-size:12px}body header .wordmark{font-size:10px}body header{gap:4px}}
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation:mode-out .19s ease-in both}
+  ::view-transition-new(root){animation:mode-in .27s ease-out both}
+  @keyframes mode-out{to{opacity:0;transform:scale(.98)}}
+  @keyframes mode-in{from{opacity:0;transform:translateY(10px)}}
+}
+  </style>
 </head>
 <body>
   <header><a class="wordmark" href="#play"><b>DC</b> DBG　/　ARENA </a>
+    <a class="switch-rivals" href="./rivals/index.html" aria-label="切換到 Rivals 對決模式"><b>RIVALS ↗</b><span>對決模式</span></a>
     <a id="browse-season" href="#season">賽季中心 ↗</a>
     <a id="back-play" href="#play" hidden>← 返回大廳</a>
   </header>
