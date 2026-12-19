@@ -1,0 +1,46 @@
+{
+  "id": "./",
+  "name": "DC DBG Arena · 桌遊競技場",
+  "short_name": "DBG Arena",
+  "lang": "zh-Hant-HK",
+  "description": "普通模式及 Rivals 對決，支援單人排位與離線遊玩。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#060d1e",
+  "background_color": "#060d1e",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "arena-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "arena-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "arena-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Rivals 對決",
+      "url": "./rivals/"
+    },
+    {
+      "name": "普通模式",
+      "url": "./index.html"
+    }
+  ]
+}
